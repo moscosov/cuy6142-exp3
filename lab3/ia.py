@@ -11,7 +11,7 @@ from utilidades import cargar_variable
 
 URL_OPENROUTER = "https://openrouter.ai/api/v1/chat/completions"
 
-# El "rol" le dice al modelo cómo comportarse. Puedes cambiarlo (Paso 6.4).
+# El "rol" le dice al modelo cómo comportarse. Lo cambiarás en el laboratorio.
 ROL = ("Eres el asistente de un curso de telepresencia y colaboración de Duoc UC. "
        "Respondes en español de Chile, de forma breve (máximo 5 líneas) y amable. "
        "Si no sabes algo, lo dices.")
@@ -54,6 +54,12 @@ def preguntar_ia(texto, rol=ROL, intentos=2):
             return "La API key de OpenRouter no es válida: revisa el archivo .env."
         if respuesta.status_code == 429:
             return "Llegué al límite de consultas gratuitas. Intenta en un rato."
+        if respuesta.status_code == 404:
+            # Pasa cuando la configuración de privacidad de la cuenta no permite
+            # usar los modelos gratuitos (ver https://openrouter.ai/settings/privacy).
+            print("[IA] HTTP 404:", respuesta.text[:200])
+            return ("No hay modelos gratuitos disponibles para tu cuenta de OpenRouter: "
+                    "revisa la configuración de privacidad en openrouter.ai/settings/privacy.")
         if respuesta.status_code != 200:
             return f"La IA no respondió (HTTP {respuesta.status_code}). Intenta de nuevo."
 

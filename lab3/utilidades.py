@@ -1,7 +1,7 @@
 """
 utilidades.py
 Funciones de apoyo para leer la configuración del archivo .env.
-(En Colab, los valores llegan desde los Secrets como variables de entorno.)
+(Si no existe el .env, los valores se leen de las variables de entorno.)
 """
 import os
 import sys
@@ -10,7 +10,7 @@ try:
     from dotenv import load_dotenv  # paquete python-dotenv
     load_dotenv()
 except ImportError:
-    # Sin python-dotenv (por ejemplo, con el Python de la VM): se lee el .env a mano
+    # Sin python-dotenv: se lee el .env a mano
     if os.path.exists(".env"):
         with open(".env", encoding="utf-8") as archivo:
             for linea in archivo:
@@ -38,6 +38,10 @@ def cargar_token_bot():
 
 
 def cargar_lista(nombre):
-    """Convierte 'a@x.com, b@y.com' en ['a@x.com', 'b@y.com']."""
+    """Convierte 'a@x.com, B@y.com' en ['a@x.com', 'b@y.com'].
+
+    Los correos quedan en minúsculas, igual que los entrega Webex: así
+    'Maria.Gonzalez@duocuc.cl' y 'maria.gonzalez@duocuc.cl' cuentan como el mismo.
+    """
     texto = cargar_variable(nombre)
-    return [parte.strip() for parte in texto.split(",") if parte.strip()]
+    return [parte.strip().lower() for parte in texto.split(",") if parte.strip()]

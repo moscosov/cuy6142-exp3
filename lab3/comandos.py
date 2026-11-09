@@ -23,6 +23,17 @@ def quien_escribe(activity):
     return actor.get("displayName", actor["emailAddress"]), actor["emailAddress"]
 
 
+def empieza_con_comando(palabra, message):
+    """True si el mensaje empezaba con la palabra del comando.
+
+    La librería activa un comando si la palabra aparece en CUALQUIER parte del
+    mensaje, pero solo la quita cuando viene al inicio. Por eso, si la palabra
+    sigue dentro de 'message', es que no venía al inicio: por ejemplo,
+    «¿cómo puedo crear sala en Webex?» es una pregunta, no una orden.
+    """
+    return palabra not in message.lower()
+
+
 # ---------------------------------------------------------------------
 class Hola(Command):
     """Responde 'hola' saludando por el nombre."""
@@ -47,6 +58,10 @@ class CrearSala(Command):
                          help_message="Crear una sala (crear sala <nombre>)")
 
     def execute(self, message, attachment_actions, activity):
+        if not empieza_con_comando("crear sala", message):
+            return ("Para crear una sala, empieza el mensaje con **crear sala**. "
+                    "Ejemplo: **crear sala proyecto_redes**")
+
         titulo = message.strip()   # el texto que viene después de "crear sala"
         if not titulo:
             return "Dime el nombre de la sala. Ejemplo: **crear sala proyecto_redes**"

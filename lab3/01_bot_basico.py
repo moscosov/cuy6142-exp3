@@ -3,7 +3,7 @@
 Bot de Webex que responde solo. Se conecta a Webex por websocket:
 no necesita una URL pública ni webhooks.
 
-Detener el bot: Ctrl+C en la terminal (o el botón de detener en Colab).
+Detener el bot: Ctrl+C en la terminal.
 """
 from webex_bot.webex_bot import WebexBot
 
