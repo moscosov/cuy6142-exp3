@@ -3,3 +3,6 @@
 .venv/
 __pycache__/
 sala_id.txt
+
+# Archivos del sistema de macOS
+.DS_Store
