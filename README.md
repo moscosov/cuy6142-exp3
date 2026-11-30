@@ -12,6 +12,7 @@ Este repositorio es un fork de [nicsanchezr/cuy6142-exp3](https://github.com/nic
 | `lab2/` | 3.2.2 Gestionando salas, membresías y mensajes con la API de Webex |
 | `lab3/` | 3.3.2 Creando un bot para Webex con Python e IA |
 | `lab4/` | 3.4.2 Insertando un widget de video en una aplicación web (se publica en una instancia EC2 del Learner Lab) |
+| `et3/` | Examen Transversal: sitio de OneBank (`onebank.html` y `estilo.css`) para integrar el chat y la videollamada de Webex (ítem 6), con las mismas Partes A, B y C del sitio de TeleAndes de `lab4` |
 | `preparar_entorno.sh` | Instala Python 3.12 y las librerías del bot en Linux (trabajo fuera del ambiente del curso) |
 
 ## Laboratorio 3.3.2 en el ambiente del curso

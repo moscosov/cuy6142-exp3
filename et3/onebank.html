@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OneBank · Banca para personas y empresas</title>
+  <link rel="stylesheet" href="estilo.css">
+
+  <!-- ================================================================
+       PARTE A: agrega aquí las líneas que cargan el widget y el SDK de Webex
+       ================================================================ -->
+
+</head>
+<body>
+  <header>
+    <div class="marca">OneBank</div>
+    <nav><a href="#">Inicio</a><a href="#">Personas</a><a href="#">Empresas</a><a href="#">Contacto</a></nav>
+  </header>
+
+  <section class="portada">
+    <h1>Tu banco, a un clic de distancia</h1>
+    <p>Cuentas, tarjetas y créditos con atención personalizada. Habla con un ejecutivo sin salir de esta página.</p>
+  </section>
+
+  <section class="servicios">
+    <div class="tarjeta">
+      <h2>Cuentas y tarjetas</h2>
+      <p>Cuenta corriente, cuenta vista y tarjetas de crédito para tu día a día.</p>
+      <button class="boton" onclick="abrirAtencion('message')">Escribir a un ejecutivo</button>
+    </div>
+    <div class="tarjeta">
+      <h2>Créditos</h2>
+      <p>Créditos de consumo e hipotecarios. Simula y resuelve tus dudas con un ejecutivo.</p>
+      <button class="boton secundario" onclick="abrirAtencion('meet')">Llamar a un ejecutivo</button>
+    </div>
+    <div class="tarjeta">
+      <h2>Ayuda en línea</h2>
+      <p>Bloqueo de tarjetas, claves y soporte de la banca en línea, por chat o videollamada.</p>
+      <button class="boton" onclick="abrirAtencion('message')">Pedir ayuda</button>
+    </div>
+  </section>
+
+  <footer>OneBank es un banco ficticio creado para el curso CUY6142 · Duoc UC</footer>
+
+  <!-- Panel de atención: se abre con los botones y muestra el widget -->
+  <aside id="panel-atencion">
+    <div class="barra">
+      <span>Atención a clientes</span>
+      <button onclick="cerrarAtencion()" title="Cerrar">✕</button>
+    </div>
+    <div id="contenedor-widget"></div>
+  </aside>
+
+  <script>
+    var panel = document.getElementById("panel-atencion");
+    var actual = null;    // contenedor del widget de chat abierto
+    var reunion = null;   // videollamada en curso (SDK)
+
+    function cerrarAtencion() {
+      if (actual && typeof webex !== "undefined") { webex.widget(actual).remove(); }
+      actual = null;
+      if (reunion) { reunion.leave(); reunion = null; }   // sale de la videollamada
+      document.getElementById("contenedor-widget").innerHTML = "";
+      panel.style.display = "none";
+    }
+
+    // ================================================================
+    // PARTE B: datos de la cuenta de atención web (la página) y del
+    //          ejecutivo que atiende (tu compañero/a)
+    // ================================================================
+
+
+    // ================================================================
+    // PARTE C: pega aquí las funciones abrirAtencion() y videollamada()
+    // ================================================================
+
+  </script>
+</body>
+</html>
